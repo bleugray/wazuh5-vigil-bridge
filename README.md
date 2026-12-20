@@ -4,7 +4,7 @@ Send high and critical Wazuh 5 findings to Vigil, group routine vulnerability de
 
 **Community preview 0.1.0** · Python 3.11+ standard library · Linux with systemd
 
-We built and ran the bridge on an **existing Wazuh 5 VM running Ubuntu 26.04.1 LTS**. The bridge queried the local Wazuh indexer over HTTPS and reached Vigil 1.4.1 through an SSH tunnel. No additional VM or Ubuntu reinstall is required.
+We tested the bridge on a **fresh Wazuh 5.0.0 all-in-one installation on an existing Ubuntu 26.04.1 LTS VM** with seven freshly enrolled Windows agents running Wazuh 5.0.0. The bridge queried the local indexer over HTTPS and reached Vigil 1.4.1 through an SSH tunnel. [Deployment history](docs/setup.md#deployment-used-during-development) explains why we rebuilt Wazuh. The bridge itself requires no rebuild or additional VM.
 
 We deployed the components in stages. The consolidated community installer has passed local checks and still needs an end-to-end installation test.
 
