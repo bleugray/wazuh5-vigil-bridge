@@ -1,0 +1,1 @@
+# wazuh5-vigil-bridge
