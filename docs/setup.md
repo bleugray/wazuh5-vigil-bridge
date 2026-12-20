@@ -1,12 +1,12 @@
 # Connection and permissions
 
-## Deployment used during development
+## Before you install the bridge
 
-We upgraded the existing Ubuntu VM to 26.04.1 LTS. Our first attempt to migrate Wazuh 4.x to 5 in place ran into Windows agent issues. We kept the VM and its operating system, removed the Wazuh manager, indexer and dashboard, and installed all three components fresh at version 5.0.0-1. We verified that the new manager had zero enrolled agents, then reinstalled the Windows agents and confirmed all seven were active on 5.0.0.
+Start with a fresh Wazuh 5 all-in-one installation on Ubuntu 26.04 LTS. Verify that the manager, indexer and dashboard are running and that your enrolled agents are reporting. Run the bridge on this same host.
 
-That fresh Wazuh deployment was the baseline for bridge testing. We did not validate the bridge on an in-place Wazuh upgrade. **Keep your existing Wazuh data and agents when installing the bridge.** The rebuild was a separate troubleshooting decision.
+The bridge queries the local Wazuh indexer at `https://127.0.0.1:9200`. For a local Vigil API, use the default port `6987`. For a remote Vigil API, follow the SSH tunnel example below.
 
-The bridge services ran on the same VM. They queried the local indexer at `https://127.0.0.1:9200`. An SSH tunnel on that VM forwarded `127.0.0.1:16987` to the Vigil API on the remote host. The community installer defaults to port 6987 for a local Vigil instance. To reproduce the tunneled setup, configure the forward below and change the port in settings. See the [Wazuh indexer examples](https://documentation.wazuh.com/current/user-manual/indexer-api/use-case.html) and [Vigil integration documentation](https://vigilsoc.org/docs/integrations/wazuh/).
+See the [Wazuh indexer examples](https://documentation.wazuh.com/current/user-manual/indexer-api/use-case.html) and [Vigil integration documentation](https://vigilsoc.org/docs/integrations/wazuh/).
 
 ## Wazuh
 
