@@ -4,7 +4,9 @@ Send high and critical Wazuh 5 findings to Vigil, group routine vulnerability de
 
 **Community preview 0.1.0** · Python 3.11+ standard library · Linux with systemd
 
-The original components ran on Ubuntu 24.04 with Wazuh 5 and Vigil 1.4.1. The consolidated installer has local tests. Validate it on a clean host before enabling writes. This unofficial project shares service names with earlier development builds and refuses to replace them.
+We built and ran the bridge on an **existing Ubuntu 24.04 Wazuh 5 VM**. The bridge queried the local Wazuh indexer over HTTPS and reached Vigil 1.4.1 through an SSH tunnel. No additional VM or Ubuntu reinstall is required.
+
+We deployed the components in stages. The consolidated community installer has passed local checks and still needs an end-to-end installation test.
 
 ## How it works
 
@@ -27,9 +29,11 @@ The separate inventory report checks **all severities** across agents visible in
 
 ## Quick start
 
-Use a clean Ubuntu 24.04 host with systemd, Python 3.11 or newer, sudo, CA certificates and access to the Wazuh indexer. Use a test Vigil instance or disable AutoOps during evaluation. Native Vigil triage can still run on imported findings.
+Run these steps on the Wazuh host with systemd, Python 3.11 or newer, sudo, CA certificates and access to the local indexer. Keep AutoOps disabled during evaluation. Native Vigil triage can still run on imported findings.
 
-1. [Configure read-only index access and local endpoints](docs/setup.md). Defaults are HTTPS on 127.0.0.1 port 9200 and HTTP on loopback port 6987 for Vigil. Use a protected tunnel for remote Vigil.
+**Already running the bridge?** Skip the first-install steps. The installer stops if it finds existing bridge files, accounts or services. For a previous community installation, follow the [upgrade instructions](docs/operations.md#stop-upgrade-and-roll-back). Earlier staged deployments have no automated migration path. Leave those services and their state in place.
+
+1. [Configure read-only index access and local endpoints](docs/setup.md). Defaults are HTTPS on 127.0.0.1 port 9200 and HTTP on loopback port 6987 for Vigil. For the SSH tunnel example, set `VIGIL_PORT=16987` in the settings file before preview.
 2. Clone and inspect the repository. Run the installer as a regular sudo-capable user. It installs files but starts no timers.
 
 ```bash

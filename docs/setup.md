@@ -1,6 +1,8 @@
 # Connection and permissions
 
-Use one Wazuh deployment and one trusted Vigil instance. See the [Wazuh indexer examples](https://documentation.wazuh.com/current/user-manual/indexer-api/use-case.html) and [Vigil integration documentation](https://vigilsoc.org/docs/integrations/wazuh/).
+## Deployment used during development
+
+The bridge services ran alongside Wazuh 5 on an existing Ubuntu 24.04 VM. They queried the local indexer at `https://127.0.0.1:9200`. An SSH tunnel on that VM forwarded `127.0.0.1:16987` to the Vigil API on the remote host. The community installer defaults to port 6987 for a local Vigil instance. To reproduce the tunneled setup, configure the forward below and change the port in settings. See the [Wazuh indexer examples](https://documentation.wazuh.com/current/user-manual/indexer-api/use-case.html) and [Vigil integration documentation](https://vigilsoc.org/docs/integrations/wazuh/).
 
 ## Wazuh
 

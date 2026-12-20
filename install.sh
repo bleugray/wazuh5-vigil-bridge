@@ -19,7 +19,7 @@ fi
 sudo -v
 if [[ $mode == install ]]; then
     for p in "$app" "$conf" /etc/vigil-bridge-split /etc/vigil-bridge-watch.txt /var/lib/vigil-{bridge,kev,review,inventory} "$base"; do
-        if sudo test -e "$p" || sudo test -L "$p"; then fail "Existing path $p. Use a clean host."; fi
+        if sudo test -e "$p" || sudo test -L "$p"; then fail "Existing bridge path $p. Stopped to preserve it. See README.md for existing installations."; fi
     done
     for unit in "${unitfiles[@]}"; do
         if sudo test -e "$units/$unit" || sudo test -L "$units/$unit" || systemctl cat "$unit" >/dev/null 2>&1; then
