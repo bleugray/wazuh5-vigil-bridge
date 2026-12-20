@@ -1,0 +1,4 @@
+# Both listeners must be on 127.0.0.1. These are ports on the bridge machine.
+WAZUH_USER=vigil-reader
+INDEXER_PORT=9200
+VIGIL_PORT=6987

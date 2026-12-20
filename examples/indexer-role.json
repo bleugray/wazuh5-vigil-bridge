@@ -1,0 +1,12 @@
+{
+  "cluster_permissions": [],
+  "index_permissions": [{
+    "index_patterns": [
+      "wazuh-findings-v5-*",
+      "wazuh-states-inventory-system-*",
+      "wazuh-states-vulnerabilities-*"
+    ],
+    "allowed_actions": ["indices:data/read/search*"]
+  }],
+  "tenant_permissions": []
+}

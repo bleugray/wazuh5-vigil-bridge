@@ -1,0 +1,26 @@
+[Unit]
+Description=Wazuh findings to Vigil (%i)
+After=network.target
+
+[Service]
+Type=oneshot
+User=vigil-connector
+Group=vigil-connector
+StateDirectory=vigil-bridge
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=-/etc/vigil-connector/settings
+LoadCredential=wazuh-password:/etc/vigil-connector/wazuh-password
+LoadCredential=vigil-token:/etc/vigil-connector/vigil-token
+LoadCredential=wazuh-ca.pem:/etc/vigil-connector/wazuh-ca.pem
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/vigil-bridge/bridge.py %i
+TimeoutStartSec=5min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost

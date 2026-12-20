@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh public CISA KEV identifiers from CISA GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=vigil-kev
+StateDirectory=vigil-kev
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/vigil-bridge/kev.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes

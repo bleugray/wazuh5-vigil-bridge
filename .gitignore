@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.crt
+*.log
+.env*
+secrets/
+vigil-token
+wazuh-password
+inventory.txt
+patch-summary.txt
+*.zip
+*.tar.gz
+.venv/

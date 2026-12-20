@@ -1,0 +1,9 @@
+[Unit]
+Description=Poll Wazuh for Vigil every minute
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=60s
+AccuracySec=2s
+Unit=vigil-bridge@sync.service
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Package and KEV inventory for Vigil Bridge
+After=network.target
+
+[Service]
+Type=oneshot
+User=vigil-connector
+Group=vigil-connector
+UMask=0077
+EnvironmentFile=-/etc/vigil-connector/settings
+StateDirectory=vigil-inventory
+StateDirectoryMode=0700
+LoadCredential=wazuh-password:/etc/vigil-connector/wazuh-password
+LoadCredential=wazuh-ca.pem:/etc/vigil-connector/wazuh-ca.pem
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/vigil-bridge/inventory33.py
+TimeoutStartSec=5min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+InaccessiblePaths=/etc/vigil-connector
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
